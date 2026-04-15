@@ -1,0 +1,51 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>EnviarClave</title>
+</head>
+<body style="background-color: #f2f4f7; font-family: Arial, sans-serif; color: #1a1a1a;">
+
+    <div style="max-width: 450px; margin: 50px auto; background-color: #ffffff; border-radius: 8px; box-shadow: 0 0 12px rgba(0, 0, 0, 0.1); padding: 30px;">
+
+        <div style="text-align: center; margin-bottom: 20px;">
+            <h2 style="color: #002244; margin: 0;">Bienvenido</h2>
+            <p style="margin-top: 10px; color: #333;">Tu cuenta ha sido creada exitosamente.</p>
+        </div>
+
+        <table style="width: 100%; margin-bottom: 20px;">
+            <tr>
+                <td style="width: 30%; vertical-align: top;">
+                    <strong style="color: #002244;">Correo:</strong>
+                </td>
+                <td style="color: #000;">@ViewData["Correo"]</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;">
+                    <strong style="color: #002244;">Contraseña:</strong>
+                </td>
+                <td style="color: #000;">@ViewData["Clave"]</td>
+            </tr>
+        </table>
+
+        <div style="background-color: #f0f0f0; padding: 15px; border-left: 5px solid #002244; margin-bottom: 20px;">
+            <p style="margin: 0; color: #333;">
+                Por seguridad, te recomendamos cambiar la contraseña después de iniciar sesión.
+            </p>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <p style="margin: 0 0 10px 0;">Para iniciar sesión, visita el siguiente enlace:</p>
+            <a href="@ViewData["Url"]" style="display: inline-block; background-color: #002244; color: #fff; padding: 10px 20px; text-decoration: none; border-radius: 4px;">
+                Iniciar Sesión
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>
+

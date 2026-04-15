@@ -1,0 +1,201 @@
+﻿@model SistemaVenta.AplicacionWeb.Models.ViewModels.VMPDFVenta;
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>ImprimirVenta</title>
+    <style>
+        body {
+            background-color: #f2f4f7;
+            font-family: Arial, sans-serif;
+            color: #1a1a1a;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .contenedor {
+            width: 900px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+
+        /* TITULOS */
+        p.title {
+            font-weight: bold;
+            color: #002244;
+            font-size: 18px;
+        }
+
+        p.title2 {
+            font-weight: bold;
+            color: #002244;
+            font-size: 20px;
+        }
+
+        /* TEXTO */
+        p.text {
+            font-size: 15px;
+            color: #333;
+        }
+
+        p {
+            margin: 0;
+        }
+
+        /* TABLA DE PRODUCTOS */
+        table.tbproductos {
+            border-collapse: separate;
+            border-spacing: 4px;
+            width: 100%;
+        }
+
+            table.tbproductos thead tr th {
+                background-color: #002244; /* Azul corporativo */
+                padding: 10px;
+                font-size: 15px;
+                color: #ffffff; /* Texto blanco */
+                border-bottom: 2px solid #f2f4f7;
+            }
+
+        .item-3 {
+            font-size: 15px;
+            font-weight: bold;
+            background-color: #002244; /* Mismo azul */
+            color: #ffffff;
+        }
+
+
+        /* ELEMENTOS DE TEXTO DENTRO DE TABLAS */
+        .item {
+            font-size: 15px;
+            color: #1a1a1a;
+        }
+
+        .item-2 {
+            font-size: 15px;
+            font-weight: bold;
+            color: #002244;
+        }
+
+        .item-3 {
+            font-size: 15px;
+            font-weight: bold;
+            background-color: #002244;
+            color: white;
+            border-radius: 4px;
+        }
+
+        /* ENCABEZADO DE VENTA */
+        .cabecera {
+            width: 100%;
+        }
+
+            .cabecera img {
+                width: 120px;
+                height: 120px;
+                border-radius: 8px;
+            }
+
+            .cabecera td {
+                vertical-align: top;
+            }
+
+        .resumen {
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-left: 5px solid #002244;
+            margin-top: 20px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <table class="cabecera">
+            <tr>
+                <td>
+                    <img src="data:image/png;base64,@Model.negocio.Base64Logo" alt="Logo del negocio" />
+                </td>
+                <td style="text-align:right">
+                    <table>
+                        <tr><td><p class="title2">NÚMERO DE VENTA</p></td></tr>
+                        <tr><td><p class="text">@Model.venta.NumeroVenta</p></td></tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+
+        <hr style="border: none; height: 2px; background-color: #e8e8e8; margin: 20px 0;">
+
+        <table style="width:100%">
+            <tr>
+                <td>
+                    <p class="title">@Model.negocio.Nombre.ToUpper()</p>
+                    <p class="text">Dirección: @Model.negocio.Direccion</p>
+                    <p class="text">Correo: @Model.negocio.Correo</p>
+                </td>
+                <td style="text-align:right">
+                    <p class="title">CLIENTE</p>
+                    <p class="text">@Model.venta.NombreCliente</p>
+                    <p class="text">@Model.venta.DocumentoCliente</p>
+                </td>
+            </tr>
+        </table>
+
+        <br><br>
+
+        <table class="tbproductos">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th style="width:130px">Cantidad</th>
+                    <th style="width:130px">Precio</th>
+                    <th style="width:130px">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    foreach (var item in Model.venta.DetalleVenta)
+                    {
+                        <tr>
+                            <td><p class="item">@item.DescripcionProducto</p></td>
+                            <td><p class="item">@item.Cantidad</p></td>
+                            <td><p class="item">@Model.negocio.SimboloMoneda @item.Precio</p></td>
+                            <td style="background-color:#f2f4f7;"><p class="item">@Model.negocio.SimboloMoneda @item.Total</p></td>
+                        </tr>
+                        ;
+                    }
+                }
+                <tr>
+                    <td colspan="2" rowspan="3"></td>
+                    <td><p class="item-2">Sub Total</p></td>
+                    <td class="item-3"><p>@Model.negocio.SimboloMoneda @Model.venta.SubTotal</p></td>
+                </tr>
+                <tr>
+                    <td><p class="item-2">IGV</p></td>
+                    <td class="item-3"><p>@Model.negocio.SimboloMoneda @Model.venta.ImpuestoTotal</p></td>
+                </tr>
+                <tr>
+                    <td class="item-3"><p>Total</p></td>
+                    <td class="item-3"><p>@Model.negocio.SimboloMoneda @Model.venta.Total</p></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="resumen">
+            <p>Gracias por su compra. Le recomendamos conservar este comprobante.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
